@@ -1,0 +1,690 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Changa+One:ital@0;1&display=swap" rel="stylesheet">
+  <title>HMTI - Himpunan Mahasiswa Teknik Industri</title>
+  <meta name="description" content="HMTI FT-UNRAM adalah organisasi mahasiswa Teknik Industri yang menghubungkan aspirasi, kegiatan, dan peluang pengembangan bagi mahasiswa." />
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #0f0f0f;
+      --surface: #171717;
+      --surface-strong: #212121;
+      --border: #2f2f2f;
+      --text: #f2f2f2;
+      --muted: #b8b8b8;
+      --accent: #d66c00;
+      --accent-soft: #ffb74d;
+      --shadow: rgba(0, 0, 0, 0.35);
+    }
+
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      line-height: 1.7;
+      color: var(--text);
+      background: radial-gradient(circle at top, rgba(214, 108, 0, 0.08), transparent 25%),
+        linear-gradient(180deg, #111111 0%, #090909 100%);
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    .skip-link {
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      padding: 0.75rem 1rem;
+      background: rgba(17, 17, 17, 0.95);
+      color: #fff;
+      border-radius: 12px;
+      z-index: 999;
+      transform: translateY(-120%);
+      transition: transform 0.25s ease;
+      text-decoration: none;
+      font-weight: 700;
+    }
+
+    .skip-link:focus {
+      transform: translateY(0);
+    }
+
+    .site-nav {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+      gap: 18px;
+      padding: 0;
+      list-style: none;
+      z-index: 2;
+    }
+
+    .site-nav a {
+      color: rgba(255, 255, 255, 0.92);
+      text-decoration: none;
+      font-weight: 600;
+      letter-spacing: 0.05em;
+      padding: 10px 16px;
+      border-radius: 999px;
+      transition: transform 0.2s ease, background 0.2s ease, color 0.2s ease;
+    }
+
+    .site-nav a:hover,
+    .site-nav a:focus-visible {
+      background: rgba(255, 183, 77, 0.16);
+      color: #ffd66f;
+      transform: translateY(-2px);
+    }
+
+    .cta-button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      color: #111;
+      background: #ffd66f;
+      border-radius: 999px;
+      padding: 14px 26px;
+      text-decoration: none;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      transition: transform 0.25s ease, box-shadow 0.25s ease, background 0.25s ease;
+      box-shadow: 0 14px 30px rgba(0, 0, 0, 0.16);
+    }
+
+    .cta-button:hover,
+    .cta-button:focus-visible {
+      transform: translateY(-2px);
+      background: #ffb74d;
+      box-shadow: 0 16px 34px rgba(0, 0, 0, 0.20);
+    }
+
+    .hero-copy {
+      max-width: 840px;
+      width: 100%;
+      text-align: center;
+      display: grid;
+      place-items: center;
+      gap: 20px;
+    }
+
+    .hero-copy p {
+      margin: 0 auto;
+      max-width: 720px;
+      color: rgba(255, 255, 255, 0.92);
+      font-size: 1rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .hero-copy strong {
+      color: var(--accent-soft);
+    }
+
+    .container {
+      width: min(1100px, 92%);
+      margin: 0 auto;
+      padding: 28px 0 64px;
+    }
+
+    section {
+      scroll-margin-top: 0;
+    }
+
+    header {
+      position: relative;
+      z-index: 100;
+      color: #ffffff;
+      min-height: 560px;
+      padding: 0;
+      text-align: center;
+      border-bottom: 1px solid rgba(255, 183, 77, 0.18);
+      box-shadow: 0 22px 54px rgba(0, 0, 0, 0.45);
+      overflow: hidden;
+      display: grid;
+      place-items: center;
+      transition: transform 0.35s ease, box-shadow 0.35s ease;
+      background: rgba(0, 0, 0, 0.18);
+      backdrop-filter: blur(4px);
+    }
+
+    header::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: url('IMG_5047.JPG') center/cover no-repeat;
+      filter: blur(3px);
+      transform: scale(1.03);
+      opacity: 0.98;
+      z-index: 0;
+    }
+
+    header::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(0, 0, 0, 0.28), rgba(0, 0, 0, 0.22)),
+        linear-gradient(135deg, rgba(214, 108, 0, 0.15), rgba(45, 22, 0, 0.18));
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    .header-top {
+      position: relative;
+      z-index: 2;
+      width: min(1100px, 92%);
+      margin: 0 auto;
+      padding: 18px 24px 0;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 24px;
+    }
+
+    .header-inner {
+      position: relative;
+      z-index: 2;
+      width: min(1100px, 92%);
+      padding: 140px 24px 60px;
+      display: grid;
+      gap: 18px;
+      justify-items: center;
+      align-items: center;
+    }
+
+    .logo-card {
+      width: min(170px, 18vw);
+      max-width: 170px;
+      display: grid;
+      place-items: center;
+      padding: 18px;
+      border-radius: 28px;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.20);
+      transition: top 0.35s ease, left 0.35s ease, width 0.35s ease, padding 0.35s ease, border-radius 0.35s ease, opacity 0.35s ease, transform 0.35s ease;
+    }
+
+    header.scrolled .logo-card {
+      position: fixed;
+      top: 18px;
+      left: 24px;
+      width: 92px;
+      padding: 10px;
+      border-radius: 20px;
+      transform: none;
+    }
+
+    .site-logo {
+      width: 100%;
+      display: block;
+      border-radius: 18px;
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      background: rgba(0, 0, 0, 0.24);
+      padding: 8px;
+    }
+
+    header h1 {
+      margin: 0;
+      font-family: 'Changa One', Arial, sans-serif;
+      font-size: clamp(3rem, 5vw, 4.4rem);
+      letter-spacing: 0.04em;
+      text-shadow: 0 20px 60px rgba(0, 0, 0, 0.45);
+    }
+
+    header p {
+      margin: 0;
+      color: rgba(255, 255, 255, 0.9);
+      font-size: 1.05rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      max-width: 720px;
+      line-height: 1.4;
+    }
+
+
+    .section {
+      background: var(--surface);
+      border-radius: 22px;
+      box-shadow: 0 18px 38px rgba(0, 0, 0, 0.24);
+      margin: 30px 0;
+      padding: 36px;
+      border: 1px solid var(--border);
+      transform: translateY(24px);
+      opacity: 0;
+      animation: fadeInUp 0.8s ease forwards;
+    }
+
+    .contact-section {
+      background: linear-gradient(180deg, rgba(0, 0, 0, 0.72), rgba(0, 0, 0, 0.72)),
+        url("background kontak.JPG") center/cover no-repeat;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      box-shadow: inset 0 0 0 2000px rgba(0, 0, 0, 0.25);
+    }
+
+    .contact-section h2,
+    .contact-section p,
+    .contact-list li,
+    .contact-list a {
+      color: #f4f4f4;
+    }
+
+    .section:nth-of-type(1) {
+      animation-delay: 0.12s;
+    }
+
+    .section:nth-of-type(2) {
+      animation-delay: 0.18s;
+    }
+
+    .section:nth-of-type(3) {
+      animation-delay: 0.24s;
+    }
+
+    .section:nth-of-type(4) {
+      animation-delay: 0.30s;
+    }
+
+    .section:nth-of-type(5) {
+      animation-delay: 0.36s;
+    }
+
+    .section h2 {
+      margin-top: 0;
+      color: var(--accent);
+      letter-spacing: 0.02em;
+    }
+
+    .grid {
+      display: grid;
+      gap: 24px;
+    }
+
+    .grid-2 {
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    }
+
+    .profile-grid {
+      display: grid;
+      gap: 20px;
+      grid-template-columns: repeat(3, minmax(220px, 1fr));
+      margin-top: 18px;
+    }
+
+    .profile-card {
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 20px;
+      padding: 18px;
+      text-align: center;
+      display: grid;
+      gap: 12px;
+      align-items: center;
+    }
+
+    .profile-card img {
+      width: 100%;
+      aspect-ratio: 1 / 1;
+      object-fit: cover;
+      border-radius: 18px;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      box-shadow: 0 16px 42px rgba(0, 0, 0, 0.18);
+    }
+
+    .profile-card h4 {
+      margin: 0;
+      color: #ffd66f;
+      font-size: 1rem;
+    }
+
+    .profile-card p {
+      margin: 0;
+      color: #dcdcdc;
+      font-size: 0.95rem;
+    }
+
+    .info-banner {
+      margin: 24px auto 16px;
+      max-width: 260px;
+      display: block;
+      border-radius: 22px;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      box-shadow: 0 18px 36px rgba(0, 0, 0, 0.28);
+      overflow: hidden;
+      background: rgba(255, 255, 255, 0.04);
+      transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .info-banner:hover {
+      transform: translateY(-4px);
+      border-color: rgba(255, 183, 77, 0.26);
+      box-shadow: 0 24px 48px rgba(0, 0, 0, 0.34);
+    }
+
+    .info-banner img {
+      width: 100%;
+      display: block;
+      border-radius: 0;
+      object-fit: cover;
+    }
+
+    .info-banner span {
+      display: block;
+      padding: 12px 14px;
+      color: #f4f4f4;
+      font-size: 0.95rem;
+      text-align: center;
+      background: rgba(0, 0, 0, 0.18);
+      font-weight: 600;
+    }
+
+    .card {
+      background: var(--surface-strong);
+      border-radius: 18px;
+      padding: 28px;
+      border: 1px solid rgba(255, 255, 255, 0.05);
+      transition: transform 0.35s ease, box-shadow 0.35s ease, border-color 0.35s ease;
+      overflow: hidden;
+      position: relative;
+    }
+
+    .card:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 26px 50px rgba(0, 0, 0, 0.38);
+      border-color: rgba(255, 183, 77, 0.32);
+    }
+
+    .card:hover::before {
+      transform: scale(1.5);
+      opacity: 0.06;
+    }
+
+    .card::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at top right, rgba(255, 183, 77, 0.25), transparent 35%);
+      opacity: 0;
+      transition: transform 0.35s ease, opacity 0.35s ease;
+      pointer-events: none;
+    }
+
+    .card h3 {
+      margin-top: 0;
+      color: var(--accent-soft);
+    }
+
+    ul {
+      padding-left: 1.2rem;
+    }
+
+    .card p,
+    .card li,
+    .section p,
+    .section ul,
+    .contact-list li {
+      color: #dcdcdc;
+    }
+
+    .contact-list {
+      list-style: none;
+      padding: 0;
+    }
+
+    .contact-list li {
+      margin-bottom: 14px;
+      color: var(--text);
+    }
+
+    .contact-list a {
+      color: var(--accent-soft);
+      text-decoration: none;
+      transition: color 0.25s ease, transform 0.25s ease;
+    }
+
+    .contact-list a:hover {
+      color: #ffd66f;
+      transform: translateX(2px);
+    }
+
+    footer {
+      text-align: center;
+      color: var(--muted);
+      margin-top: 24px;
+      font-size: 0.95rem;
+    }
+
+    .highlight {
+      color: var(--accent);
+      font-weight: 700;
+    }
+
+    @keyframes fadeInUp {
+      from {
+        opacity: 0;
+        transform: translateY(24px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes fadeInDown {
+      from {
+        opacity: 0;
+        transform: translateY(-20px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @media (max-width: 980px) {
+      .header-inner {
+        padding: 160px 20px 54px;
+      }
+
+      .profile-grid {
+        grid-template-columns: repeat(2, minmax(220px, 1fr));
+      }
+    }
+
+    @media (max-width: 760px) {
+      header {
+        min-height: 560px;
+        padding-bottom: 28px;
+      }
+
+      .header-inner {
+        padding: 140px 18px 42px;
+        gap: 16px;
+      }
+
+      .site-nav {
+        gap: 10px;
+      }
+
+      .hero-copy h1 {
+        font-size: clamp(2.5rem, 9vw, 3.6rem);
+      }
+
+      .hero-copy p {
+        font-size: 0.98rem;
+      }
+
+      .site-logo {
+        width: 84px;
+        padding: 6px;
+      }
+
+      .logocard,
+      .logo-card {
+        width: min(140px, 24vw);
+      }
+
+      .profile-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .grid-2 {
+        grid-template-columns: 1fr;
+      }
+
+      .section {
+        padding: 28px 18px;
+      }
+    }
+
+    @media (max-width: 520px) {
+      .cta-button {
+        width: 100%;
+      }
+
+      .site-nav a {
+        padding: 10px 14px;
+        font-size: 0.95rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <a href="#main-content" class="skip-link">Langsung ke konten</a>
+    <div class="header-top">
+      <div class="logo-card">
+        <img src="logo%20hmti.png" alt="Logo HMTI FT-UNRAM" class="site-logo" />
+      </div>
+      <nav class="site-nav" aria-label="Menu utama">
+        <a href="#tentang">Tentang</a>
+        <a href="#visi-misi">Visi & Misi</a>
+        <a href="#struktur">Struktur</a>
+        <a href="#kegiatan">Kegiatan</a>
+        <a href="#kontak">Kontak</a>
+      </nav>
+    </div>
+    <div class="header-inner">
+      <div class="hero-copy">
+        <h1>HMTI FT-UNRAM</h1>
+        <p>Himpunan Mahasiswa Teknik Industri</p>
+        <p>Fakultas Teknik Universitas Negeri Mataram</p>
+      </div>
+    </div>
+  </header>
+
+  <main class="container" id="main-content">
+    <section class="section" id="tentang">
+      <h2>Apa itu HMTI?</h2>
+      <p>Himpunan Mahasiswa Teknik Industri (HMTI) adalah organisasi kemahasiswaan yang mewadahi mahasiswa Teknik Industri. HMTI berfungsi sebagai wadah aspirasi, pengembangan soft skill, dan penggerak kegiatan akademik serta non-akademik mahasiswa Teknik Industri.</p>
+      <p>HMTI bertujuan membangun generasi mahasiswa yang kritis, kreatif, berintegritas, dan mampu bersinergi dalam menghadapi tantangan dunia teknik industri dan industri nasional.</p>
+    </section>
+
+    <section class="section" id="visi-misi">
+      <div class="grid grid-2">
+        <div class="card">
+          <h3>Visi</h3>
+          <p>Menjadi organisasi mahasiswa teknik industri yang unggul, berdaya saing, dan berkontribusi dalam pengembangan sumber daya manusia serta kemajuan teknologi industri.</p>
+        </div>
+        <div class="card">
+          <h3>Misi</h3>
+          <ul>
+            <li>Meningkatkan kualitas akademik dan kepemimpinan anggota melalui program pelatihan dan pengembangan.</li>
+            <li>Mendorong budaya inovasi, kreativitas, serta kolaborasi antar mahasiswa.</li>
+            <li>Menguatkan peran HMTI dalam kegiatan kemahasiswaan dan masyarakat.</li>
+            <li>Membangun lingkungan organisasi yang inklusif, profesional, dan bertanggung jawab.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="struktur">
+      <h2>Struktur Pengurus periode 2026</h2>
+      <div class="profile-grid">
+        <div class="profile-card">
+          <img src="badan%20pengurus%20inti/KETUA%20UMUM.jpg" alt="Foto Ketua Umum" />
+          <h4>Ketua Umum</h4>
+          <h4>MUHAMMAD NIZAR FAZARY</h4>
+          <p>OUR LEADER</p>
+        </div>
+        <div class="profile-card">
+          <img src="badan%20pengurus%20inti/SEKRETARIS%20UMUM.jpg" alt="Foto Sekretaris Umum" />
+          <h4>Sekretaris Umum</h4>
+          <h4>ALBIAN MAHPUD</h4>
+          <p>OUR SECRETARY</p>
+        </div>
+        <div class="profile-card">
+          <img src="badan%20pengurus%20inti/BENDAHARA%20UMUM.jpg" alt="Foto Bendahara Umum" />
+          <h4>Bendahara Umum</h4>
+          <h4>MYSHA ZAHIRA PUTRI</h4>
+          <p>OUR TREASURER</p>
+        </div>
+      </div>
+      <div class="card" style="margin-top: 24px;">
+        <h3>Pengurus Lainnya</h3>
+        <p>Detail struktur tambahan akan disusun setelah kamu menyetujui konsep pengurus inti ini.</p>
+      </div>
+      <p>Ini adalah susunan awal yang fokus pada tiga jabatan utama HMTI. Posisi lain akan ditambahkan pada tahap berikutnya.</p>
+    </section>
+
+    <section class="section" id="kegiatan">
+      <h2>HMTI INFORMATION</h2>
+      <a class="info-banner" href="https://www.instagram.com/p/DYwR4umkvYf/?utm_source=ig_web_copy_link&igsh=MzRlODBiNWFlZA==" target="_blank" rel="noopener noreferrer">
+        <img src="daftar%20informasi%20hmti/selamat%20datang.PNG" alt="Pamflet Selamat Datang HMTI" />
+        <span>[SELAMAT DATANG MAHASISWA BARU TEKNIK INDUSTRI JALUR SNBT 2026]</span>
+      </a>
+      <div class="grid grid-2">
+        <div class="card">
+          <h3>Workshop dan Pelatihan</h3>
+          <p>Kegiatan ini meliputi pelatihan soft skill, seminar industri, manajemen proyek, simulasi produksi, hingga pengembangan kewirausahaan bagi mahasiswa.</p>
+        </div>
+        <div class="card">
+          <h3>Program Akademik</h3>
+          <p>HMTI mendukung workshop akademik, bimbingan studi, diskusi ilmiah, dan kolaborasi dengan dosen untuk membantu mahasiswa dalam proses belajar.</p>
+        </div>
+        <div class="card">
+          <h3>Pengabdian Masyarakat</h3>
+          <p>HMTI aktif dalam kegiatan sosial seperti pelatihan masyarakat, kegiatan lingkungan, serta program berbagi ilmu teknik industri kepada masyarakat.</p>
+        </div>
+        <div class="card">
+          <h3>Kegiatan Internal</h3>
+          <p>Termasuk rapat organisasi, temu kader, team building, dan pertemuan rutin untuk menguatkan ikatan antar anggota HMTI.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section contact-section" id="kontak">
+      <h2>Kontak dan Media Sosial</h2>
+      <ul class="contact-list">
+        <li><strong>Instagram:</strong> <a href="https://instagram.com/hmti_ftunram" target="_blank">@hmti_ftunram</a></li>
+        <li><strong>Line:</strong> <a href="https://line.me/ti/p/~hmti_ftunram" target="_blank">@hmti_ftunram</a></li>
+        <li><strong>Email:</strong> <a href="mailto:hmti.ftunram@unram.ac.id">hmti.ftunram@unram.ac.id</a></li>
+        <li><strong>Telepon:</strong> <a href="tel:+628123456789">+62 812-3456-789</a></li>
+      </ul>
+      <p>Untuk informasi lebih lanjut atau bergabung dalam kegiatan, silakan hubungi kontak di atas atau kunjungi akun media sosial kami.</p>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <p>&copy; 2026 HMTI. Dibuat untuk memberikan informasi tentang organisasi Himpunan Mahasiswa Teknik Industri.</p>
+    </div>
+  </footer>
+
+  <script>
+    const header = document.querySelector('header');
+    const scrollThreshold = 120;
+
+    window.addEventListener('scroll', () => {
+      header.classList.toggle('scrolled', window.scrollY > scrollThreshold);
+    });
+  </script>
+</body>
+</html>
